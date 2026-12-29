@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1790 1134" width="1790" height="1134" font-family="Segoe UI, Tahoma, Arial, sans-serif"><title>Urban database ERD</title><rect width="100%" height="100%" fill="#f7f9fa"/>
+<text x="70" y="56" font-size="30" font-weight="700" fill="#123441">Urban database ERD</text>
+<text x="70" y="84" font-size="15" fill="#55707a">10 tables, 17 foreign keys. The forked end of a line is the "many" side, a small bar is the "one" side. A line takes the color of the table it points to. ? = can be empty.</text>
+<path d="M370,1010 L430,1010 L430,860 L520,860" fill="none" stroke="#5b7a1f" stroke-width="2" stroke-linejoin="round"/>
+<path d="M379,1004.0 V1016.0" stroke="#5b7a1f" stroke-width="2"/>
+<path d="M511,854.0 V866.0" stroke="#5b7a1f" stroke-width="2"/>
+<path d="M70,552 L42,552 L42,250 L70,250" fill="none" stroke="#7c5cc4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M70,545.0 L57,552.0 L70,559.0" fill="none" stroke="#7c5cc4" stroke-width="2"/>
+<path d="M61,244.0 V256.0" stroke="#7c5cc4" stroke-width="2"/>
+<path d="M970,394 L916,394 L916,250 L820,250" fill="none" stroke="#0b7777" stroke-width="2" stroke-linejoin="round"/>
+<path d="M970,387.0 L957,394.0 L970,401.0" fill="none" stroke="#0b7777" stroke-width="2"/>
+<path d="M829,244.0 V256.0" stroke="#0b7777" stroke-width="2"/>
+<path d="M1270,370 L1330,370 L1330,310 L1420,310" fill="none" stroke="#c2561a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1270,363.0 L1283,370.0 L1270,377.0" fill="none" stroke="#c2561a" stroke-width="2"/>
+<path d="M1411,304.0 V316.0" stroke="#c2561a" stroke-width="2"/>
+<path d="M970,1036 L945,1036 L945,770 L405,770 L405,487 L370,487" fill="none" stroke="#2f6fc4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M970,1029.0 L957,1036.0 L970,1043.0" fill="none" stroke="#2f6fc4" stroke-width="2"/>
+<path d="M379,481.0 V493.0" stroke="#2f6fc4" stroke-width="2"/>
+<path d="M1270,1012 L1381,1012 L1381,310 L1420,310" fill="none" stroke="#c2561a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1270,1005.0 L1283,1012.0 L1270,1019.0" fill="none" stroke="#c2561a" stroke-width="2"/>
+<path d="M1411,304.0 V316.0" stroke="#c2561a" stroke-width="2"/>
+<path d="M970,988 L865,988 L865,250 L820,250" fill="none" stroke="#0b7777" stroke-width="2" stroke-linejoin="round"/>
+<path d="M970,981.0 L957,988.0 L970,995.0" fill="none" stroke="#0b7777" stroke-width="2"/>
+<path d="M829,244.0 V256.0" stroke="#0b7777" stroke-width="2"/>
+<path d="M1270,584 L1347,584 L1347,310 L1420,310" fill="none" stroke="#c2561a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1270,577.0 L1283,584.0 L1270,591.0" fill="none" stroke="#c2561a" stroke-width="2"/>
+<path d="M1411,304.0 V316.0" stroke="#c2561a" stroke-width="2"/>
+<path d="M970,560 L899,560 L899,250 L820,250" fill="none" stroke="#0b7777" stroke-width="2" stroke-linejoin="round"/>
+<path d="M970,553.0 L957,560.0 L970,567.0" fill="none" stroke="#0b7777" stroke-width="2"/>
+<path d="M829,244.0 V256.0" stroke="#0b7777" stroke-width="2"/>
+<path d="M1420,790 L1312,790 L1312,130 L415,130 L415,245 L370,245" fill="none" stroke="#7c5cc4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1420,783.0 L1407,790.0 L1420,797.0" fill="none" stroke="#7c5cc4" stroke-width="2"/>
+<path d="M379,239.0 V251.0" stroke="#7c5cc4" stroke-width="2"/>
+<path d="M1420,766 L1295,766 L1295,155 L932,155 L932,243 L820,243" fill="none" stroke="#0b7777" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1420,759.0 L1407,766.0 L1420,773.0" fill="none" stroke="#0b7777" stroke-width="2"/>
+<path d="M829,237.0 V249.0" stroke="#0b7777" stroke-width="2"/>
+<path d="M820,980 L920,980 L920,940 L970,940" fill="none" stroke="#a23b72" stroke-width="2" stroke-linejoin="round"/>
+<path d="M820,973.0 L833,980.0 L820,987.0" fill="none" stroke="#a23b72" stroke-width="2"/>
+<path d="M961,934.0 V946.0" stroke="#a23b72" stroke-width="2"/>
+<path d="M820,1004 L838,1004 L838,257 L820,257" fill="none" stroke="#0b7777" stroke-width="2" stroke-linejoin="round"/>
+<path d="M820,997.0 L833,1004.0 L820,1011.0" fill="none" stroke="#0b7777" stroke-width="2"/>
+<path d="M829,251.0 V263.0" stroke="#0b7777" stroke-width="2"/>
+<path d="M1270,822 L1364,822 L1364,310 L1420,310" fill="none" stroke="#c2561a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1270,815.0 L1283,822.0 L1270,829.0" fill="none" stroke="#c2561a" stroke-width="2"/>
+<path d="M1411,304.0 V316.0" stroke="#c2561a" stroke-width="2"/>
+<path d="M970,798 L882,798 L882,250 L820,250" fill="none" stroke="#0b7777" stroke-width="2" stroke-linejoin="round"/>
+<path d="M970,791.0 L957,798.0 L970,805.0" fill="none" stroke="#0b7777" stroke-width="2"/>
+<path d="M829,244.0 V256.0" stroke="#0b7777" stroke-width="2"/>
+<path d="M520,466 L445,466 L445,480 L370,480" fill="none" stroke="#2f6fc4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M520,459.0 L507,466.0 L520,473.0" fill="none" stroke="#2f6fc4" stroke-width="2"/>
+<path d="M379,474.0 V486.0" stroke="#2f6fc4" stroke-width="2"/>
+<path d="M520,442 L470,442 L470,253 L370,253" fill="none" stroke="#7c5cc4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M520,435.0 L507,442.0 L520,449.0" fill="none" stroke="#7c5cc4" stroke-width="2"/>
+<path d="M379,247.0 V259.0" stroke="#7c5cc4" stroke-width="2"/>
+<rect x="70" y="830" width="300" height="198" rx="8" fill="#fff" stroke="#46606b" stroke-width="1.5"/><path d="M70,870 V838 a8,8 0 0 1 8,-8 H362 a8,8 0 0 1 8,8 V870 Z" fill="#46606b"/>
+<text x="82" y="856" font-size="15" font-weight="700" fill="#fff">citizen_confirmations</text><text x="358" y="856" font-size="13" fill="#fff" text-anchor="end">تأكيد المواطن وتقييمه</text>
+<text x="82" y="894.0" font-size="11" font-weight="700" fill="#a86a00">PK</text>
+<text x="108" y="894.0" font-size="13" fill="#17313c" font-weight="700">id</text><text x="358" y="894.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="108" y="918.0" font-size="13" fill="#17313c" font-weight="400">comment?</text><text x="358" y="918.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(500)</text>
+<text x="108" y="942.0" font-size="13" fill="#17313c" font-weight="400">is_confirmed</text><text x="358" y="942.0" font-size="12" fill="#6b7f86" text-anchor="end">bit</text>
+<text x="108" y="966.0" font-size="13" fill="#17313c" font-weight="400">confirmed_at</text><text x="358" y="966.0" font-size="12" fill="#6b7f86" text-anchor="end">datetime</text>
+<text x="108" y="990.0" font-size="13" fill="#17313c" font-weight="400">stars?</text><text x="358" y="990.0" font-size="12" fill="#6b7f86" text-anchor="end">int</text>
+<text x="82" y="1014.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="108" y="1014.0" font-size="13" fill="#17313c" font-weight="400">resolution_submission_id</text><text x="358" y="1014.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<rect x="70" y="190" width="300" height="126" rx="8" fill="#fff" stroke="#7c5cc4" stroke-width="1.5"/><path d="M70,230 V198 a8,8 0 0 1 8,-8 H362 a8,8 0 0 1 8,8 V230 Z" fill="#7c5cc4"/>
+<text x="82" y="216" font-size="15" font-weight="700" fill="#fff">governorates</text><text x="358" y="216" font-size="13" fill="#fff" text-anchor="end">المحافظات</text>
+<text x="82" y="254.0" font-size="11" font-weight="700" fill="#a86a00">PK</text>
+<text x="108" y="254.0" font-size="13" fill="#17313c" font-weight="700">id</text><text x="358" y="254.0" font-size="12" fill="#6b7f86" text-anchor="end">int</text>
+<text x="82" y="278.0" font-size="11" font-weight="700" fill="#6b7a80">UQ</text>
+<text x="108" y="278.0" font-size="13" fill="#17313c" font-weight="400">name_ar</text><text x="358" y="278.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(100)</text>
+<text x="82" y="302.0" font-size="11" font-weight="700" fill="#6b7a80">UQ</text>
+<text x="108" y="302.0" font-size="13" fill="#17313c" font-weight="400">name_en</text><text x="358" y="302.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(100)</text>
+<rect x="70" y="420" width="300" height="150" rx="8" fill="#fff" stroke="#2f6fc4" stroke-width="1.5"/><path d="M70,460 V428 a8,8 0 0 1 8,-8 H362 a8,8 0 0 1 8,8 V460 Z" fill="#2f6fc4"/>
+<text x="82" y="446" font-size="15" font-weight="700" fill="#fff">maintenance_teams</text><text x="358" y="446" font-size="13" fill="#fff" text-anchor="end">فرق الصيانة</text>
+<text x="82" y="484.0" font-size="11" font-weight="700" fill="#a86a00">PK</text>
+<text x="108" y="484.0" font-size="13" fill="#17313c" font-weight="700">id</text><text x="358" y="484.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="108" y="508.0" font-size="13" fill="#17313c" font-weight="400">issue_type</text><text x="358" y="508.0" font-size="12" fill="#6b7f86" text-anchor="end">enum</text>
+<text x="108" y="532.0" font-size="13" fill="#17313c" font-weight="400">name</text><text x="358" y="532.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(150)</text>
+<text x="82" y="556.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="108" y="556.0" font-size="13" fill="#17313c" font-weight="400">governorate_id</text><text x="358" y="556.0" font-size="12" fill="#6b7f86" text-anchor="end">int</text>
+<rect x="970" y="190" width="300" height="222" rx="8" fill="#fff" stroke="#46606b" stroke-width="1.5"/><path d="M970,230 V198 a8,8 0 0 1 8,-8 H1262 a8,8 0 0 1 8,8 V230 Z" fill="#46606b"/>
+<text x="982" y="216" font-size="15" font-weight="700" fill="#fff">notifications</text><text x="1258" y="216" font-size="13" fill="#fff" text-anchor="end">الإشعارات</text>
+<text x="982" y="254.0" font-size="11" font-weight="700" fill="#a86a00">PK</text>
+<text x="1008" y="254.0" font-size="13" fill="#17313c" font-weight="700">id</text><text x="1258" y="254.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="1008" y="278.0" font-size="13" fill="#17313c" font-weight="400">created_at</text><text x="1258" y="278.0" font-size="12" fill="#6b7f86" text-anchor="end">datetime</text>
+<text x="1008" y="302.0" font-size="13" fill="#17313c" font-weight="400">message</text><text x="1258" y="302.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(255)</text>
+<text x="1008" y="326.0" font-size="13" fill="#17313c" font-weight="400">is_read</text><text x="1258" y="326.0" font-size="12" fill="#6b7f86" text-anchor="end">bit</text>
+<text x="1008" y="350.0" font-size="13" fill="#17313c" font-weight="400">type</text><text x="1258" y="350.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(50)</text>
+<text x="982" y="374.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="1008" y="374.0" font-size="13" fill="#17313c" font-weight="400">report_id</text><text x="1258" y="374.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="982" y="398.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="1008" y="398.0" font-size="13" fill="#17313c" font-weight="400">user_id</text><text x="1258" y="398.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<rect x="970" y="880" width="300" height="174" rx="8" fill="#fff" stroke="#a23b72" stroke-width="1.5"/><path d="M970,920 V888 a8,8 0 0 1 8,-8 H1262 a8,8 0 0 1 8,8 V920 Z" fill="#a23b72"/>
+<text x="982" y="906" font-size="15" font-weight="700" fill="#fff">report_assignments</text><text x="1258" y="906" font-size="13" fill="#fff" text-anchor="end">تعيين البلاغ لفريق</text>
+<text x="982" y="944.0" font-size="11" font-weight="700" fill="#a86a00">PK</text>
+<text x="1008" y="944.0" font-size="13" fill="#17313c" font-weight="700">id</text><text x="1258" y="944.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="1008" y="968.0" font-size="13" fill="#17313c" font-weight="400">assigned_at</text><text x="1258" y="968.0" font-size="12" fill="#6b7f86" text-anchor="end">datetime</text>
+<text x="982" y="992.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="1008" y="992.0" font-size="13" fill="#17313c" font-weight="400">assigned_by</text><text x="1258" y="992.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="982" y="1016.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="1008" y="1016.0" font-size="13" fill="#17313c" font-weight="400">report_id</text><text x="1258" y="1016.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="982" y="1040.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="1008" y="1040.0" font-size="13" fill="#17313c" font-weight="400">team_id</text><text x="1258" y="1040.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<rect x="970" y="452" width="300" height="150" rx="8" fill="#fff" stroke="#46606b" stroke-width="1.5"/><path d="M970,492 V460 a8,8 0 0 1 8,-8 H1262 a8,8 0 0 1 8,8 V492 Z" fill="#46606b"/>
+<text x="982" y="478" font-size="15" font-weight="700" fill="#fff">report_supports</text><text x="1258" y="478" font-size="13" fill="#fff" text-anchor="end">داعمين البلاغ</text>
+<text x="982" y="516.0" font-size="11" font-weight="700" fill="#a86a00">PK</text>
+<text x="1008" y="516.0" font-size="13" fill="#17313c" font-weight="700">id</text><text x="1258" y="516.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="1008" y="540.0" font-size="13" fill="#17313c" font-weight="400">created_at</text><text x="1258" y="540.0" font-size="12" fill="#6b7f86" text-anchor="end">datetime</text>
+<text x="982" y="564.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="1008" y="564.0" font-size="13" fill="#17313c" font-weight="400">citizen_id</text><text x="1258" y="564.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="982" y="588.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="1008" y="588.0" font-size="13" fill="#17313c" font-weight="400">report_id</text><text x="1258" y="588.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<rect x="1420" y="250" width="300" height="582" rx="8" fill="#fff" stroke="#c2561a" stroke-width="1.5"/><path d="M1420,290 V258 a8,8 0 0 1 8,-8 H1712 a8,8 0 0 1 8,8 V290 Z" fill="#c2561a"/>
+<text x="1432" y="276" font-size="15" font-weight="700" fill="#fff">reports</text><text x="1708" y="276" font-size="13" fill="#fff" text-anchor="end">البلاغات</text>
+<text x="1432" y="314.0" font-size="11" font-weight="700" fill="#a86a00">PK</text>
+<text x="1458" y="314.0" font-size="13" fill="#17313c" font-weight="700">id</text><text x="1708" y="314.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="1458" y="338.0" font-size="13" fill="#17313c" font-weight="400">ai_confidence</text><text x="1708" y="338.0" font-size="12" fill="#6b7f86" text-anchor="end">decimal</text>
+<text x="1458" y="362.0" font-size="13" fill="#17313c" font-weight="400">ai_detected_class</text><text x="1708" y="362.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(50)</text>
+<text x="1458" y="386.0" font-size="13" fill="#17313c" font-weight="400">ai_severity_score</text><text x="1708" y="386.0" font-size="12" fill="#6b7f86" text-anchor="end">int</text>
+<text x="1458" y="410.0" font-size="13" fill="#17313c" font-weight="400">ai_verdict</text><text x="1708" y="410.0" font-size="12" fill="#6b7f86" text-anchor="end">enum</text>
+<text x="1432" y="434.0" font-size="11" font-weight="700" fill="#6b7a80">UQ</text>
+<text x="1458" y="434.0" font-size="13" fill="#17313c" font-weight="400">code</text><text x="1708" y="434.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(20)</text>
+<text x="1458" y="458.0" font-size="13" fill="#17313c" font-weight="400">created_at</text><text x="1708" y="458.0" font-size="12" fill="#6b7f86" text-anchor="end">datetime</text>
+<text x="1458" y="482.0" font-size="13" fill="#17313c" font-weight="400">description?</text><text x="1708" y="482.0" font-size="12" fill="#6b7f86" text-anchor="end">text</text>
+<text x="1458" y="506.0" font-size="13" fill="#17313c" font-weight="400">district</text><text x="1708" y="506.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(100)</text>
+<text x="1458" y="530.0" font-size="13" fill="#17313c" font-weight="400">issue_type</text><text x="1708" y="530.0" font-size="12" fill="#6b7f86" text-anchor="end">enum</text>
+<text x="1458" y="554.0" font-size="13" fill="#17313c" font-weight="400">latitude</text><text x="1708" y="554.0" font-size="12" fill="#6b7f86" text-anchor="end">double</text>
+<text x="1458" y="578.0" font-size="13" fill="#17313c" font-weight="400">longitude</text><text x="1708" y="578.0" font-size="12" fill="#6b7f86" text-anchor="end">double</text>
+<text x="1458" y="602.0" font-size="13" fill="#17313c" font-weight="400">photo_url</text><text x="1708" y="602.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(500)</text>
+<text x="1458" y="626.0" font-size="13" fill="#17313c" font-weight="400">priority</text><text x="1708" y="626.0" font-size="12" fill="#6b7f86" text-anchor="end">enum</text>
+<text x="1458" y="650.0" font-size="13" fill="#17313c" font-weight="400">priority_score</text><text x="1708" y="650.0" font-size="12" fill="#6b7f86" text-anchor="end">decimal</text>
+<text x="1458" y="674.0" font-size="13" fill="#17313c" font-weight="400">status</text><text x="1708" y="674.0" font-size="12" fill="#6b7f86" text-anchor="end">enum</text>
+<text x="1458" y="698.0" font-size="13" fill="#17313c" font-weight="400">street_or_landmark</text><text x="1708" y="698.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(255)</text>
+<text x="1458" y="722.0" font-size="13" fill="#17313c" font-weight="400">supporters</text><text x="1708" y="722.0" font-size="12" fill="#6b7f86" text-anchor="end">int</text>
+<text x="1458" y="746.0" font-size="13" fill="#17313c" font-weight="400">title?</text><text x="1708" y="746.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(150)</text>
+<text x="1432" y="770.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="1458" y="770.0" font-size="13" fill="#17313c" font-weight="400">citizen_id</text><text x="1708" y="770.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="1432" y="794.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="1458" y="794.0" font-size="13" fill="#17313c" font-weight="400">governorate_id</text><text x="1708" y="794.0" font-size="12" fill="#6b7f86" text-anchor="end">int</text>
+<text x="1458" y="818.0" font-size="13" fill="#17313c" font-weight="400">version</text><text x="1708" y="818.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<rect x="520" y="800" width="300" height="246" rx="8" fill="#fff" stroke="#5b7a1f" stroke-width="1.5"/><path d="M520,840 V808 a8,8 0 0 1 8,-8 H812 a8,8 0 0 1 8,8 V840 Z" fill="#5b7a1f"/>
+<text x="532" y="826" font-size="15" font-weight="700" fill="#fff">resolution_submissions</text><text x="808" y="826" font-size="13" fill="#fff" text-anchor="end">تسليم الإصلاح</text>
+<text x="532" y="864.0" font-size="11" font-weight="700" fill="#a86a00">PK</text>
+<text x="558" y="864.0" font-size="13" fill="#17313c" font-weight="700">id</text><text x="808" y="864.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="558" y="888.0" font-size="13" fill="#17313c" font-weight="400">after_photo_url</text><text x="808" y="888.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(500)</text>
+<text x="558" y="912.0" font-size="13" fill="#17313c" font-weight="400">ai_change_score?</text><text x="808" y="912.0" font-size="12" fill="#6b7f86" text-anchor="end">decimal</text>
+<text x="558" y="936.0" font-size="13" fill="#17313c" font-weight="400">note</text><text x="808" y="936.0" font-size="12" fill="#6b7f86" text-anchor="end">text</text>
+<text x="558" y="960.0" font-size="13" fill="#17313c" font-weight="400">submitted_at</text><text x="808" y="960.0" font-size="12" fill="#6b7f86" text-anchor="end">datetime</text>
+<text x="532" y="984.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="558" y="984.0" font-size="13" fill="#17313c" font-weight="400">assignment_id</text><text x="808" y="984.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="532" y="1008.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="558" y="1008.0" font-size="13" fill="#17313c" font-weight="400">submitted_by</text><text x="808" y="1008.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="558" y="1032.0" font-size="13" fill="#17313c" font-weight="400">ai_decision?</text><text x="808" y="1032.0" font-size="12" fill="#6b7f86" text-anchor="end">enum</text>
+<rect x="970" y="642" width="300" height="198" rx="8" fill="#fff" stroke="#46606b" stroke-width="1.5"/><path d="M970,682 V650 a8,8 0 0 1 8,-8 H1262 a8,8 0 0 1 8,8 V682 Z" fill="#46606b"/>
+<text x="982" y="668" font-size="15" font-weight="700" fill="#fff">status_history</text><text x="1258" y="668" font-size="13" fill="#fff" text-anchor="end">تاريخ حالات البلاغ</text>
+<text x="982" y="706.0" font-size="11" font-weight="700" fill="#a86a00">PK</text>
+<text x="1008" y="706.0" font-size="13" fill="#17313c" font-weight="700">id</text><text x="1258" y="706.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="1008" y="730.0" font-size="13" fill="#17313c" font-weight="400">changed_at</text><text x="1258" y="730.0" font-size="12" fill="#6b7f86" text-anchor="end">datetime</text>
+<text x="1008" y="754.0" font-size="13" fill="#17313c" font-weight="400">new_status</text><text x="1258" y="754.0" font-size="12" fill="#6b7f86" text-anchor="end">enum</text>
+<text x="1008" y="778.0" font-size="13" fill="#17313c" font-weight="400">note?</text><text x="1258" y="778.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(255)</text>
+<text x="982" y="802.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="1008" y="802.0" font-size="13" fill="#17313c" font-weight="400">changed_by?</text><text x="1258" y="802.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="982" y="826.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="1008" y="826.0" font-size="13" fill="#17313c" font-weight="400">report_id</text><text x="1258" y="826.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<rect x="520" y="190" width="300" height="342" rx="8" fill="#fff" stroke="#0b7777" stroke-width="1.5"/><path d="M520,230 V198 a8,8 0 0 1 8,-8 H812 a8,8 0 0 1 8,8 V230 Z" fill="#0b7777"/>
+<text x="532" y="216" font-size="15" font-weight="700" fill="#fff">users</text><text x="808" y="216" font-size="13" fill="#fff" text-anchor="end">المستخدمين</text>
+<text x="532" y="254.0" font-size="11" font-weight="700" fill="#a86a00">PK</text>
+<text x="558" y="254.0" font-size="13" fill="#17313c" font-weight="700">id</text><text x="808" y="254.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="558" y="278.0" font-size="13" fill="#17313c" font-weight="400">email</text><text x="808" y="278.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(254)</text>
+<text x="558" y="302.0" font-size="13" fill="#17313c" font-weight="400">full_name</text><text x="808" y="302.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(150)</text>
+<text x="558" y="326.0" font-size="13" fill="#17313c" font-weight="400">mobile</text><text x="808" y="326.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(20)</text>
+<text x="532" y="350.0" font-size="11" font-weight="700" fill="#6b7a80">UQ</text>
+<text x="558" y="350.0" font-size="13" fill="#17313c" font-weight="400">national_id?</text><text x="808" y="350.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(14)</text>
+<text x="558" y="374.0" font-size="13" fill="#17313c" font-weight="400">password_hash</text><text x="808" y="374.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(255)</text>
+<text x="558" y="398.0" font-size="13" fill="#17313c" font-weight="400">role</text><text x="808" y="398.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(20)</text>
+<text x="532" y="422.0" font-size="11" font-weight="700" fill="#6b7a80">UQ</text>
+<text x="558" y="422.0" font-size="13" fill="#17313c" font-weight="400">username</text><text x="808" y="422.0" font-size="12" fill="#6b7f86" text-anchor="end">varchar(50)</text>
+<text x="532" y="446.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="558" y="446.0" font-size="13" fill="#17313c" font-weight="400">governorate_id</text><text x="808" y="446.0" font-size="12" fill="#6b7f86" text-anchor="end">int</text>
+<text x="532" y="470.0" font-size="11" font-weight="700" fill="#2f6fc4">FK</text>
+<text x="558" y="470.0" font-size="13" fill="#17313c" font-weight="400">team_id?</text><text x="808" y="470.0" font-size="12" fill="#6b7f86" text-anchor="end">bigint</text>
+<text x="558" y="494.0" font-size="13" fill="#17313c" font-weight="400">active</text><text x="808" y="494.0" font-size="12" fill="#6b7f86" text-anchor="end">bit</text>
+<text x="558" y="518.0" font-size="13" fill="#17313c" font-weight="400">created_at?</text><text x="808" y="518.0" font-size="12" fill="#6b7f86" text-anchor="end">datetime</text>
+</svg>
