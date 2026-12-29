@@ -482,10 +482,10 @@ Other supported transitions: admin rejects review → `REJECTED`; worker reports
 
 These items are intentionally listed so the frontend does not integrate against a guessed API:
 
-1. **AI service runtime:** AI model files and Python dependencies must be installed separately.
-2. **Shared image storage:** for duplicate and repair checks, the backend sends the AI service absolute paths in its upload directory. Spring and FastAPI must run on the same machine or share that directory at the same absolute path.
+1. **AI service runtime:** without Docker, the Python dependencies must be installed separately. `docker compose up -d` installs and starts everything.
+2. **Shared image storage:** for duplicate and repair checks, the backend sends the AI service absolute paths in its upload directory. Spring and FastAPI must run on the same machine or share that directory at the same absolute path. `compose.yaml` does this with the `photos` volume.
 3. **Hotspots:** the admin reports hotspot endpoint returns report points; the map currently clusters those points in the frontend. It does not call the AI `/ai/hotspots` endpoint yet.
-4. **CORS:** `localhost` and `127.0.0.1` on ports 5173 and 4200 are allowed by default. Set `CORS_ALLOWED_ORIGINS` (separated by commas) to allow other addresses. The Vite dev server also proxies `/api` and `/uploads` to `localhost:8088`.
+4. **CORS:** `localhost` and `127.0.0.1` on ports 5173 and 4200 are allowed by default. In Docker the website and the API share `http://localhost:3000`, so CORS is not needed. Set `CORS_ALLOWED_ORIGINS` (separated by commas) to allow other addresses. The Vite dev server also proxies `/api` and `/uploads` to `localhost:8088`.
 5. **OpenAPI/Swagger:** the project does not include it. This document and the Postman collection describe the API. The AI service has its own document, `AI_API_CONTRACT`.
 6. **Admin bootstrap:** public registration creates citizens only. The initial admin account must be provisioned separately; there is no public admin-registration endpoint.
 

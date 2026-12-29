@@ -42,7 +42,7 @@ Both load when the service starts. It accepts requests only after loading finish
 
 ### Photo paths
 
-`check-duplicate` and `verify-resolution` receive **file paths**, not uploaded files. The AI service must run on the same machine as the backend, or see the same photo folder.
+`check-duplicate` and `verify-resolution` receive **file paths**, not uploaded files. The AI service must run on the same machine as the backend, or see the same photo folder. In Docker they share the `photos` volume.
 
 ## 2. Health
 

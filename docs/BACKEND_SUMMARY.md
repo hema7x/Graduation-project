@@ -19,6 +19,8 @@ This describes the backend as it is **implemented today**. Every request and res
 React  -->  Controller  -->  Service  -->  Repository  -->  MySQL
                                 |
                                 +-->  AI service (FastAPI)
+                                |
+                                +-->  Backblaze B2 (photos)
 ```
 
 All code is in `backend/src/main/java/com/example/urban`.
@@ -49,10 +51,10 @@ Admins only manage their own governorate, and maintenance staff only see their o
 | Step | Who | Status afterwards |
 |---|---|---|
 | Submit the report | Citizen | `UNDER_REVIEW` |
-| Accept it and assign a team | Admin | `ASSIGNED` |
+| Accept it and assign a team | Admin or worker | `ASSIGNED` |
 | Start the work | Maintenance | `IN_PROGRESS` |
 | Submit the repair with a photo | Maintenance | `PENDING_VERIFICATION` |
-| Approve the repair | Admin | `AWAITING_CONFIRMATION` |
+| Approve the repair | Admin or worker | `AWAITING_CONFIRMATION` |
 | Confirm and rate | Citizen | `RESOLVED` |
 
 Other paths:
@@ -90,6 +92,10 @@ A report goes only to the team the admin chooses, and every member of that team 
 
 ## 6. Database
 
+The full diagram, with every column and relationship:
+
+![Urban database ERD](db/ERD.png)
+
 | Table | Contents |
 |---|---|
 | `governorates` | Governorates |
@@ -103,14 +109,12 @@ A report goes only to the team the admin chooses, and every member of that team 
 | `status_history` | Every status a report went through |
 | `notifications` | Notifications |
 
-The full diagram is in `docs/db/ERD.png`.
-
 ## 7. Photos
 
 - JPG and PNG only, up to 10 MB and 25 million pixels. The file is checked to be a real image. The website accepts any image type the browser can open, plus iPhone HEIC photos, and converts it to JPEG before sending it.
 - Photos are saved under random names in a private Backblaze B2 bucket when its keys are set, and in `backend/uploads` otherwise. The database stores only the path, such as `/uploads/<name>.jpg`, in both cases.
 - With B2, the backend keeps copies of the photos in use in the system's temporary folder, because the AI service reads photos from disk. A missing copy is downloaded again.
-- `UPLOAD_DIR` changes the local folder. The backend and the AI service must run on the same machine or see the same folder.
+- `UPLOAD_DIR` changes the local folder. The backend and the AI service must run on the same machine or see the same folder. In Docker they share the `photos` volume.
 - Anyone who has a photo's link can open it without signing in.
 
 ## 8. Endpoints
@@ -140,6 +144,8 @@ The full diagram is in `docs/db/ERD.png`.
 | `AI_SERVICE_URL` | AI service address |
 | `CORS_ALLOWED_ORIGINS` | Website addresses allowed to call the API, separated by commas |
 | `FRONTEND_URL`, `MAIL_FROM`, `SPRING_MAIL_*` | Password reset emails |
+
+To run the database, AI service, backend and website together, use `docker compose up -d`. The steps are in the main `README`.
 
 On a real server use the `prod` profile, and run the `docs/db/*.sql` files once if the database is an older one.
 

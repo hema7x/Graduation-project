@@ -1,16 +1,16 @@
 # Urban AI — Postman Guide
 
-The collection has 56 requests in 7 folders, in the same order the website uses them. Tokens and ids are saved automatically, so there is nothing to copy and paste. Every request has tests and a saved example response.
+The collection has 59 requests in 7 folders, in the same order the website uses them. Tokens and ids are saved automatically, so there is nothing to copy and paste. Every request has tests and a saved example response.
 
 ## 1. Set up
 
-1. Start MySQL, the backend (port 8088) and the AI service (port 8000).
+1. Start MySQL, the backend (port 8088) and the AI service (port 8000), or run everything with `docker compose up -d`.
 2. In Postman, choose **Import** and select both files in this folder: `Urban.postman_collection.json` and `Urban.Local.postman_environment.json`.
 3. Select the **Urban Local** environment, then fill in `adminUsername` and `adminPassword`.
 
 | Environment variable | Meaning |
 |---|---|
-| `baseUrl` | Address of the backend, `http://localhost:8088` |
+| `baseUrl` | Address of the backend: `http://localhost:8088`, or `http://localhost:3000` with Docker |
 | `adminUsername`, `adminPassword` | An existing admin account. You fill these in |
 | `testPassword`, `newTestPassword` | Passwords of the test accounts the collection creates |
 
@@ -20,13 +20,14 @@ Do not commit the environment file after writing a real password in it.
 
 Send the folders in order, from 1 to 7: each one uses data created by the ones before it.
 
-Three requests need a photo, chosen in the **Body** tab. Use JPG or PNG, up to 10 MB.
+Four requests need a photo, chosen in the **Body** tab. Use JPG or PNG, up to 10 MB.
 
 | Request | Photo |
 |---|---|
 | **Analyze a photo** | A clear problem: a pothole, garbage or a water leak |
 | **Submit a report** | Exactly the same photo |
-| **Maintenance submits the repair** | The place after the repair |
+| **Check the repair photo** | The place after the repair |
+| **Maintenance submits the repair** | The same photo of the place after the repair |
 
 - Filters are in the **Params** tab, turned off. Turn on the ones you need.
 - To see a saved response, open the arrow next to a request. Long lists are shortened to two items.
@@ -81,6 +82,8 @@ Admins see and manage their own governorate only.
 | Create a reviewer | `POST /api/admin/staff` | Admin | `201` |
 | List staff | `GET /api/admin/staff` | Admin | `200` |
 | Team members | `GET /api/admin/teams/{teamId}/members` | Admin | `200` |
+| Remove a member from the team | `DELETE /api/admin/teams/{teamId}/members/{maintenanceId}` | Admin | `204` |
+| Add a member to the team | `PUT /api/admin/teams/{teamId}/members/{maintenanceId}` | Admin | `200` |
 | Deactivate the account | `PATCH /api/admin/staff/{maintenanceId}/deactivate` | Admin | `204` |
 | Activate the account | `PATCH /api/admin/staff/{maintenanceId}/activate` | Admin | `204` |
 | List citizens | `GET /api/admin/citizens` | Admin | `200` |
@@ -103,6 +106,7 @@ The full life of one report. Send the requests in order, because each one needs 
 | Login as reviewer | `POST /api/auth/login` | Nobody | `200` |
 | Reviewer assigns it again | `POST /api/admin/reports/{reportId}/review` | Reviewer | `200` |
 | Maintenance starts again | `POST /api/maintenance/tasks/{reportId}/start` | Maintenance | `200` |
+| Check the repair photo | `POST /api/maintenance/tasks/{reportId}/repair-check` | Maintenance | `200` |
 | Maintenance submits the repair | `POST /api/maintenance/tasks/{reportId}/resolution` | Maintenance | `200` |
 | Admin sees the AI check | `GET /api/reports/{reportCode}` | Admin | `200` |
 | Admin approves the repair | `POST /api/admin/reports/{reportId}/verify-repair` | Admin | `200` |

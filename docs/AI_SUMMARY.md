@@ -4,7 +4,7 @@ This explains what the AI service contains, what each part uses, and what was ad
 
 ## 1. Is it a script or a real service?
 
-It is a **service**, not a one-time script. It is a Python program that keeps running, loads its models once, and answers the backend through an API. The code is divided into parts, each with one job, and has 30 automatic tests.
+It is a **service**, not a one-time script. It is a Python program that keeps running, loads its models once, and answers the backend through an API. The code is divided into parts, each with one job, and has 36 automatic tests.
 
 It combines two kinds of work, and it is important to describe them correctly:
 

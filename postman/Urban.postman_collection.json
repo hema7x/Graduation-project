@@ -3,7 +3,7 @@
     "_postman_id": "c9010d15-5582-4fd1-bd18-7fa7de11c56b",
     "name": "Urban AI API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Every Urban AI request, in the order the website uses them.\n\n1. Select the **Urban Local** environment and fill in `adminUsername` and `adminPassword`.\n2. Send the folders in order, from 1 to 7.\n3. Three requests need a photo: **Analyze a photo**, **Submit a report** (the same photo) and **Maintenance submits the repair**.\n\nTokens and ids are saved automatically. Every request has a saved example response."
+    "description": "Every Urban AI request, in the order the website uses them.\n\n1. Select the **Urban Local** environment and fill in `adminUsername` and `adminPassword`.\n2. Send the folders in order, from 1 to 7.\n3. Four requests need a photo: **Analyze a photo** and **Submit a report** (the same photo), then **Check the repair photo** and **Maintenance submits the repair** (the place after the repair).\n\nTokens and ids are saved automatically. Every request has a saved example response."
   },
   "item": [
     {
@@ -1776,6 +1776,173 @@
           ]
         },
         {
+          "name": "Remove a member from the team",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Takes the account out of the team. The account stays, without a team, and the team keeps its tasks.",
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teams/{{teamId}}/members/{{maintenanceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teams",
+                "{{teamId}}",
+                "members",
+                "{{maintenanceId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "description": "Takes the account out of the team. The account stays, without a team, and the team keeps its tasks.",
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teams/{{teamId}}/members/{{maintenanceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teams",
+                    "{{teamId}}",
+                    "members",
+                    "{{maintenanceId}}"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Add a member to the team",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('Member is in the team', () => pm.expect(pm.response.json().team).to.be.an('object'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "description": "Puts a maintenance account in the team. If it was in another team, it moves.",
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/teams/{{teamId}}/members/{{maintenanceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "teams",
+                "{{teamId}}",
+                "members",
+                "{{maintenanceId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "description": "Puts a maintenance account in the team. If it was in another team, it moves.",
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/teams/{{teamId}}/members/{{maintenanceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "teams",
+                    "{{teamId}}",
+                    "members",
+                    "{{maintenanceId}}"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"id\": 4,\n  \"fullName\": \"Postman Maintenance\",\n  \"username\": \"maintenance_1798585747364\",\n  \"nationalIdMasked\": null,\n  \"email\": \"maintenance_1798585747364@example.com\",\n  \"mobile\": \"01098765432\",\n  \"role\": \"MAINTENANCE\",\n  \"governorate\": {\n    \"id\": 1,\n    \"nameEn\": \"Cairo\",\n    \"nameAr\": \"القاهرة\"\n  },\n  \"team\": {\n    \"id\": 1,\n    \"name\": \"Postman road team 1798585747\",\n    \"issueType\": \"ROAD_DAMAGE\"\n  },\n  \"active\": true\n}"
+            }
+          ]
+        },
+        {
           "name": "Deactivate the account",
           "event": [
             {
@@ -3319,6 +3486,110 @@
           ]
         },
         {
+          "name": "Check the repair photo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('AI gives an opinion', () => pm.expect(pm.response.json().aiDecision).to.be.an('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "Choose a photo taken after the repair. The AI compares it with the report's photo and returns the repair percentage and its opinion. Nothing is saved.",
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance/tasks/{{reportId}}/repair-check",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "maintenance",
+                "tasks",
+                "{{reportId}}",
+                "repair-check"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{maintenanceToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": [],
+                  "description": "Choose a JPG or PNG photo, up to 10 MB"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "description": "Choose a photo taken after the repair. The AI compares it with the report's photo and returns the repair percentage and its opinion. Nothing is saved.",
+                "url": {
+                  "raw": "{{baseUrl}}/api/maintenance/tasks/{{reportId}}/repair-check",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "maintenance",
+                    "tasks",
+                    "{{reportId}}",
+                    "repair-check"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{maintenanceToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "photo",
+                      "type": "file",
+                      "src": [],
+                      "description": "Choose a JPG or PNG photo, up to 10 MB"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"aiDecision\": \"LOOKS_FIXED\",\n  \"aiRepairScore\": 99.8\n}"
+            }
+          ]
+        },
+        {
           "name": "Maintenance submits the repair",
           "event": [
             {
@@ -3456,7 +3727,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "description": "See `resolution.aiDecision` and `resolution.aiChangeScore`. Only `ADMIN` and `WORKER` receive them.",
+            "description": "See `resolution.aiDecision` and `resolution.aiRepairScore`. Only `ADMIN` and `WORKER` receive them.",
             "url": {
               "raw": "{{baseUrl}}/api/reports/{{reportCode}}",
               "host": [
@@ -3485,7 +3756,7 @@
               "originalRequest": {
                 "method": "GET",
                 "header": [],
-                "description": "See `resolution.aiDecision` and `resolution.aiChangeScore`. Only `ADMIN` and `WORKER` receive them.",
+                "description": "See `resolution.aiDecision` and `resolution.aiRepairScore`. Only `ADMIN` and `WORKER` receive them.",
                 "url": {
                   "raw": "{{baseUrl}}/api/reports/{{reportCode}}",
                   "host": [
@@ -3518,7 +3789,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 3,\n  \"code\": \"UA-1003\",\n  \"issueType\": \"GARBAGE_ACCUMULATION\",\n  \"status\": \"PENDING_VERIFICATION\",\n  \"priority\": \"HIGH\",\n  \"priorityScore\": 42,\n  \"supporters\": 1,\n  \"citizenName\": \"Postman Citizen\",\n  \"governorate\": {\n    \"id\": 1,\n    \"nameEn\": \"Cairo\",\n    \"nameAr\": \"القاهرة\"\n  },\n  \"district\": \"Downtown\",\n  \"streetOrLandmark\": \"Tahrir Street\",\n  \"latitude\": 30.019293,\n  \"longitude\": 31.296376,\n  \"title\": \"Postman report\",\n  \"description\": \"Sent from Postman\",\n  \"photoUrl\": \"/uploads/ac7db66d-3c03-4a18-8b89-8ab21912bcc6.jpg\",\n  \"createdAt\": \"2026-12-29T14:27:56.714756\",\n  \"durationMinutes\": 0,\n  \"aiAssessment\": {\n    \"detectedClass\": \"garbage\",\n    \"mappedCategory\": \"GARBAGE_ACCUMULATION\",\n    \"confidence\": 0.7344,\n    \"severityScore\": 60,\n    \"verdict\": \"NOT_VERIFIED\"\n  },\n  \"team\": {\n    \"id\": 5,\n    \"name\": \"Postman road team 1798547276\",\n    \"issueType\": \"ROAD_DAMAGE\"\n  },\n  \"resolution\": {\n    \"afterPhotoUrl\": \"/uploads/0c3c4922-3ca9-4da7-9de3-914f7f82fe9c.jpg\",\n    \"note\": \"Repaired and cleaned\",\n    \"aiChangeScore\": 52.1,\n    \"aiDecision\": \"LOOKS_FIXED\",\n    \"submittedByName\": \"Postman Maintenance\",\n    \"submittedAt\": \"2026-12-29T14:27:57.840956\"\n  },\n  \"confirmation\": null,\n  \"timeline\": [\n    {\n      \"status\": \"UNDER_REVIEW\",\n      \"note\": \"Report submitted\",\n      \"changedByName\": \"Postman Citizen\",\n      \"changedAt\": \"2026-12-29T14:27:56.716754\"\n    },\n    {\n      \"status\": \"ASSIGNED\",\n      \"note\": \"Assigned from Postman\",\n      \"changedByName\": \"Postman Admin\",\n      \"changedAt\": \"2026-12-29T14:27:57.443035\"\n    }\n  ]\n}"
+              "body": "{\n  \"id\": 1,\n  \"code\": \"UA-1001\",\n  \"issueType\": \"GARBAGE_ACCUMULATION\",\n  \"status\": \"PENDING_VERIFICATION\",\n  \"priority\": \"HIGH\",\n  \"priorityScore\": 68.6,\n  \"supporters\": 1,\n  \"citizenName\": \"Postman Citizen\",\n  \"governorate\": {\n    \"id\": 1,\n    \"nameEn\": \"Cairo\",\n    \"nameAr\": \"القاهرة\"\n  },\n  \"district\": \"Downtown\",\n  \"streetOrLandmark\": \"Tahrir Street\",\n  \"latitude\": 30.030744,\n  \"longitude\": 31.25811,\n  \"title\": \"Postman report\",\n  \"description\": \"Sent from Postman\",\n  \"photoUrl\": \"/uploads/770ca2e0-2f9e-41cf-9972-03391a14a068.jpg\",\n  \"createdAt\": \"2026-12-30T01:09:06.716226\",\n  \"durationMinutes\": 0,\n  \"aiAssessment\": {\n    \"detectedClass\": \"garbage\",\n    \"mappedCategory\": \"GARBAGE_ACCUMULATION\",\n    \"confidence\": 0.9219,\n    \"severityScore\": 98,\n    \"verdict\": \"NOT_VERIFIED\"\n  },\n  \"team\": {\n    \"id\": 1,\n    \"name\": \"Postman road team 1798585747\",\n    \"issueType\": \"ROAD_DAMAGE\"\n  },\n  \"resolution\": {\n    \"afterPhotoUrl\": \"/uploads/d1170f3c-b890-42f4-8db1-3c2aca81de1b.jpg\",\n    \"note\": \"Repaired and cleaned\",\n    \"aiChangeScore\": 54.1,\n    \"aiRepairScore\": 99.8,\n    \"aiDecision\": \"LOOKS_FIXED\",\n    \"submittedByName\": \"Postman Maintenance\",\n    \"submittedAt\": \"2026-12-30T01:09:11.408983\"\n  },\n  \"confirmation\": null,\n  \"timeline\": [\n    {\n      \"status\": \"UNDER_REVIEW\",\n      \"note\": \"Report submitted\",\n      \"changedByName\": \"Postman Citizen\",\n      \"changedAt\": \"2026-12-30T01:09:06.722289\"\n    },\n    {\n      \"status\": \"ASSIGNED\",\n      \"note\": \"Assigned from Postman\",\n      \"changedByName\": \"Postman Admin\",\n      \"changedAt\": \"2026-12-30T01:09:08.680514\"\n    }\n  ]\n}"
             }
           ]
         },
