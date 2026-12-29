@@ -1,0 +1,84 @@
+name: urban
+
+services:
+  database:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: urban
+      MYSQL_USER: urban
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env and fill it}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      TZ: Africa/Cairo
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      # Over TCP, because the temporary server of the first start answers only on the socket.
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u urban urban -e 'select 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  ai-service:
+    build: ./ai-service
+    image: urban-ai-service
+    restart: unless-stopped
+    volumes:
+      # The backend sends the path of a photo, not the photo.
+      - photos:/data:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    image: urban-backend
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        format: raw
+      # Without this file, photos stay in the photos volume.
+      - path: backend/photos.local.properties
+        required: false
+        format: raw
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      # Creates the tables in the empty database of a first start.
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      DB_URL: jdbc:mysql://database:3306/urban?useSSL=false&serverTimezone=Africa/Cairo&allowPublicKeyRetrieval=true
+      DB_USERNAME: urban
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Copy .env.example to .env and fill it}
+      AI_SERVICE_URL: http://ai-service:8000
+      FRONTEND_URL: http://localhost:${WEB_PORT:-3000}
+      TZ: Africa/Cairo
+    volumes:
+      - photos:/data
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/8088"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  website:
+    build: ./frontend
+    image: urban-website
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true
+    ports:
+      # Only this computer can open the website. Remove 127.0.0.1 to open it to the network.
+      - "127.0.0.1:${WEB_PORT:-3000}:80"
+
+volumes:
+  database:
+  photos:
