@@ -25,14 +25,20 @@ export default function Login() {
     const { username, password, governorateId } = Object.fromEntries(new FormData(e.target))
 
     try {
-      const session = await api('/auth/login', {
+      const signIn = (typedPassword) => api('/auth/login', {
         method: 'POST',
         body: {
-          username,
-          password,
+          username: username.trim(),
+          password: typedPassword,
           role: role.toUpperCase(),
           governorateId: governorateId ? Number(governorateId) : undefined,
         },
+      })
+      // Copying a password often brings a space with it, so try again without the space.
+      const trimmed = password.trim()
+      const session = await signIn(password).catch((error) => {
+        if (!trimmed || trimmed === password) throw error
+        return signIn(trimmed)
       })
       localStorage.removeItem('sessionExpired')
       localStorage.setItem('session', JSON.stringify(session))

@@ -7,14 +7,14 @@ import Pagination from '../components/Pagination'
 import { useLanguage } from '../context/Language'
 import { usePages } from '../usePages'
 
-/** All staff, or only the maintenance staff. */
+/** The staff of one role at a time, starting with the workers, or only the maintenance staff. */
 export default function AdminWorkers({ maintenance = false }) {
   const { t } = useLanguage()
   const me = getSession().user
   const [staff, setStaff] = useState([])
   const [teams, setTeams] = useState([])
   const [search, setSearch] = useState('')
-  const [tab, setTab] = useState(maintenance ? 'MAINTENANCE' : 'ALL')
+  const [tab, setTab] = useState(maintenance ? 'MAINTENANCE' : 'WORKER')
   const [adding, setAdding] = useState(false)
   const [role, setRole] = useState('MAINTENANCE')
   const [error, setError] = useState('')
@@ -30,10 +30,9 @@ export default function AdminWorkers({ maintenance = false }) {
 
   const text = search.toLowerCase()
   const visible = staff
-    .filter((u) => tab === 'ALL' || u.role === tab)
+    .filter((u) => u.role === tab)
     .filter((u) => `${u.fullName} ${u.username} ${u.mobile}`.toLowerCase().includes(text))
   const { shown, pager } = usePages(visible, `${tab}|${text}`)
-  const count = (r) => staff.filter((u) => u.role === r).length
   const roleLabel = (u) => {
     if (u.role === 'ADMIN') return t('Admin', 'مسؤول')
     if (u.role === 'WORKER') return t('Worker', 'عامل')
@@ -41,7 +40,6 @@ export default function AdminWorkers({ maintenance = false }) {
   }
   const addTitle = maintenance ? t('Add maintenance staff', 'إضافة عامل صيانة') : t('Add worker', 'إضافة عامل')
   const searchPlaceholder = {
-    ALL: t('Search all staff', 'ابحث عن كل العاملين'),
     ADMIN: t('Search admins', 'ابحث عن الأدمن'),
     WORKER: t('Search workers', 'ابحث عن الـ Worker'),
     MAINTENANCE: t('Search maintenance staff', 'ابحث عن عمال الصيانة'),
@@ -54,6 +52,8 @@ export default function AdminWorkers({ maintenance = false }) {
       await api('/admin/staff', { method: 'POST', body: { ...data, teamId: data.teamId ? Number(data.teamId) : undefined } })
       setAdding(false)
       setError('')
+      // Show the role that was just added, otherwise the new account would not be in the list.
+      setTab(data.role)
       load()
     } catch (err) {
       setError(err.message)
@@ -82,10 +82,9 @@ export default function AdminWorkers({ maintenance = false }) {
   }
 
   const tabs = [
-    ['ALL', t('All', 'الكل'), staff.length],
-    ['ADMIN', t('Admin', 'مسؤول'), count('ADMIN')],
-    ['WORKER', t('Worker', 'عامل'), count('WORKER')],
-    ['MAINTENANCE', t('Maintenance', 'الصيانة'), count('MAINTENANCE')],
+    ['ADMIN', t('Admin', 'مسؤول')],
+    ['WORKER', t('Worker', 'عامل')],
+    ['MAINTENANCE', t('Maintenance', 'الصيانة')],
   ]
 
   return (
@@ -104,9 +103,9 @@ export default function AdminWorkers({ maintenance = false }) {
         </div>
         {!maintenance && (
           <div className="flex gap-1 rounded-xl border border-slate-200 bg-white p-1 text-sm font-semibold">
-            {tabs.map(([id, label, n]) => (
+            {tabs.map(([id, label]) => (
               <button key={id} onClick={() => setTab(id)} className={`cursor-pointer rounded-lg px-4 py-2 ${tab === id ? 'bg-brand text-white' : ''}`}>
-                {label} {id === 'ALL' && <span className="text-xs">{n}</span>}
+                {label}
               </button>
             ))}
           </div>
@@ -119,6 +118,9 @@ export default function AdminWorkers({ maintenance = false }) {
             <tr>{[t('Name', 'الاسم'), t('Username', 'اسم المستخدم'), t('Role', 'الدور'), t('Governorate', 'المحافظة'), t('Mobile', 'الموبايل'), ''].map((h, i) => <th key={i} className="p-4 text-start">{h}</th>)}</tr>
           </thead>
           <tbody>
+            {shown.length === 0 && (
+              <tr><td colSpan={6} className="p-8 text-center text-slate-500">{t('No staff to show', 'مفيش عاملين هنا')}</td></tr>
+            )}
             {shown.map((u) => (
               <tr key={u.username} className="border-t border-slate-100">
                 <td className="p-4 font-semibold">{u.fullName}</td>
