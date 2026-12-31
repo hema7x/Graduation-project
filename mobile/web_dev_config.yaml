@@ -1,0 +1,9 @@
+# Used by "flutter run -d chrome": sends the API calls to the project that runs in Docker.
+server:
+  host: localhost
+  port: 5300
+  proxy:
+    - target: "http://localhost:3000/"
+      prefix: "/api/"
+    - target: "http://localhost:3000/"
+      prefix: "/uploads/"
