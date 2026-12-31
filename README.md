@@ -16,6 +16,7 @@ Urban AI Reporting System. Citizens report street problems with a photo, the AI 
 |---|---|
 | `backend/` | Backend: Spring Boot, Java 21 (port 8088) |
 | `frontend/` | Website: React and Vite (port 5173) |
+| `mobile/` | Mobile app: Flutter |
 | `ai-service/` | AI service: FastAPI (port 8000) |
 | `docs/` | Project documents, listed below |
 | `docs/db/` | Database diagram and SQL updates |
@@ -29,6 +30,7 @@ Urban AI Reporting System. Citizens report street problems with a photo, the AI 
 |---|---|
 | [Backend summary](docs/BACKEND_SUMMARY.pdf) | How the backend works |
 | [Frontend API contract](docs/FRONTEND_API_CONTRACT.pdf) | Every backend request and response |
+| [Mobile API contract](docs/MOBILE_API_CONTRACT.pdf) | Every request the Flutter app sends |
 | [AI summary](docs/AI_SUMMARY.pdf) | What the AI contains and how each part works |
 | [AI scores explained](docs/AI_SCORES_EXPLAINED.pdf) | How confidence and severity are calculated, with examples |
 | [AI API contract](docs/AI_API_CONTRACT.pdf) | The AI service's own API |
@@ -57,6 +59,10 @@ docker compose exec database sh -c 'MYSQL_PWD=$MYSQL_PASSWORD mysql -u urban urb
 ```
 
 Photos go to Backblaze B2 when `backend/photos.local.properties` is filled, as described [below](#photos-in-backblaze-b2). `docker compose down` stops everything and keeps the data.
+
+## Mobile app
+
+The Flutter app has the same accounts and screens as the website. [mobile/README.md](mobile/README.md) explains how to run it and install it on an Android phone.
 
 ## Requirements to run without Docker
 
@@ -167,6 +173,11 @@ cd ai-service
 ```powershell
 cd frontend
 npm run lint
+```
+
+```powershell
+cd mobile
+flutter test
 ```
 
 To test the API itself, use the Postman collection.
