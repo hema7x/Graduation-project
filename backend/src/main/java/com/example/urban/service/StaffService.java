@@ -68,7 +68,7 @@ public class StaffService {
         if (request.governorateId() != null && !request.governorateId().equals(admin.getGovernorate().getId())) {
             throw HttpErrors.forbidden("Admin can only create staff in their own governorate");
         }
-        User staff = userMapper.toStaff(request, admin.getGovernorate(), findTeamFor(admin, request),
+        User staff = userMapper.toStaff(request, admin.getGovernorate(), findTeamFor(admin, request.teamId(), request.role()),
                 passwordEncoder.encode(request.password()));
         return userMapper.toResponse(userRepository.save(staff));
     }
@@ -94,14 +94,11 @@ public class StaffService {
         staff.setActive(false);
     }
 
-    /** A maintenance worker has one team at a time, so adding them to a team takes them out of the old one. */
+    /** A staff member has one team at a time, so adding them to a team takes them out of the old one. */
     @Transactional
     public UserResponse addToTeam(Long adminId, Long teamId, Long staffId) {
         User staff = findManagedStaff(adminId, staffId);
-        if (staff.getRole() != UserRole.MAINTENANCE) {
-            throw HttpErrors.badRequest("Only maintenance staff can be assigned to a team");
-        }
-        staff.setTeam(teamService.findManagedTeam(userLookupService.getAdmin(adminId), teamId));
+        staff.setTeam(findTeamFor(userLookupService.getAdmin(adminId), teamId, staff.getRole()));
         return userMapper.toResponse(staff);
     }
 
@@ -116,15 +113,16 @@ public class StaffService {
         staff.setTeam(null);
     }
 
-    /** Maintenance staff can wait for a team; other staff must not have one. */
-    private MaintenanceTeam findTeamFor(User admin, CreateStaffRequest request) {
-        if (request.role() != UserRole.MAINTENANCE) {
-            if (request.teamId() != null) {
-                throw HttpErrors.badRequest("Only maintenance staff can be assigned to a team");
-            }
+    /** Each team takes one role. A new account can wait for a team. */
+    private MaintenanceTeam findTeamFor(User admin, Long teamId, UserRole role) {
+        if (teamId == null) {
             return null;
         }
-        return request.teamId() == null ? null : teamService.findManagedTeam(admin, request.teamId());
+        MaintenanceTeam team = teamService.findManagedTeam(admin, teamId);
+        if (team.getMemberRole() != role) {
+            throw HttpErrors.badRequest("This team only takes " + team.getMemberRole() + " accounts");
+        }
+        return team;
     }
 
     private User findManagedStaff(Long adminId, Long staffId) {

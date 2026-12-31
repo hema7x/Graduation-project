@@ -26,6 +26,12 @@ export const issueLabels = {
   GARBAGE_ACCUMULATION: ['Garbage accumulation', 'تراكم القمامة'],
 }
 
+/** Whether a team is for workers or for maintenance staff. */
+export const teamTypeLabels = {
+  MAINTENANCE: ['Maintenance team', 'فريق صيانة'],
+  WORKER: ['Worker team', 'فريق عمال (Worker)'],
+}
+
 export const priorityLabels = {
   LOW: ['Low', 'منخفضة'],
   MEDIUM: ['Medium', 'متوسطة'],

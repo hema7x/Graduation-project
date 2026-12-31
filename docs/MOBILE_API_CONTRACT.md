@@ -341,11 +341,11 @@ This is open while the status is `PENDING_VERIFICATION`.
 }
 ```
 
-`role` is `WORKER`, `ADMIN` or `MAINTENANCE`. `teamId` is sent only for maintenance, and it is optional.
+`role` is `WORKER`, `ADMIN` or `MAINTENANCE`. `teamId` is optional. It is sent for workers and maintenance, and the team must have the same `memberRole`.
 
 ### Teams
 
-`POST /api/admin/teams` sends `name` and `issueType`. A team has `id`, `name`, `issueType`, `membersCount`, `activeTasks`, `averageRating` (or `null`) and `ratingsCount`. Adding a person who is in another team moves them. Removing a person keeps their account.
+`POST /api/admin/teams` sends `name`, `memberRole` (`WORKER` or `MAINTENANCE`) and `issueType`. Only accounts with the team's `memberRole` can join it, and only `MAINTENANCE` teams get reports. A team has `id`, `name`, `issueType`, `memberRole`, `membersCount`, `activeTasks`, `averageRating` (or `null`) and `ratingsCount`. Adding a person who is in another team moves them. Removing a person keeps their account.
 
 ## 10. Maintenance
 

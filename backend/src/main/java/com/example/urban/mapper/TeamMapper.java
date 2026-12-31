@@ -16,7 +16,7 @@ public class TeamMapper {
 
     public TeamResponse toResponse(MaintenanceTeam team, long membersCount, long activeTasks,
                                    Double averageRating, long ratingsCount) {
-        return new TeamResponse(team.getId(), team.getName(), team.getIssueType(),
+        return new TeamResponse(team.getId(), team.getName(), team.getIssueType(), team.getMemberRole(),
                 membersCount, activeTasks, averageRating, ratingsCount);
     }
 

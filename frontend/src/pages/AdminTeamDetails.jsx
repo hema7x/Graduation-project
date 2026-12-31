@@ -5,7 +5,7 @@ import { api, apiAll } from '../api/client'
 import Modal from '../components/Modal'
 import Pagination from '../components/Pagination'
 import { useLanguage } from '../context/Language'
-import { issueLabels } from '../labels'
+import { issueLabels, teamTypeLabels } from '../labels'
 import { usePages } from '../usePages'
 
 export default function AdminTeamDetails() {
@@ -25,7 +25,7 @@ export default function AdminTeamDetails() {
   const load = () => Promise.all([api(`/admin/teams/${teamId}`), apiAll('/admin/staff')])
     .then(([teamData, everyone]) => {
       setTeam(teamData)
-      setStaff(everyone.filter((u) => u.role === 'MAINTENANCE'))
+      setStaff(everyone.filter((u) => u.role === teamData.memberRole))
       setError('')
     })
     .catch((e) => setError(e.message))
@@ -38,6 +38,7 @@ export default function AdminTeamDetails() {
   if (error) return <p role="alert" className="form-error">{error}</p>
   if (!team) return <p>{t('Loading…', 'جاري التحميل…')}</p>
 
+  const forWorkers = team.memberRole === 'WORKER'
   const others = staff.filter((u) => u.active && u.team?.id !== teamId)
   // People without a team come first.
   const matches = others
@@ -97,7 +98,7 @@ export default function AdminTeamDetails() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold">{team.name}</h1>
-          <p className="text-slate-500">{t(...issueLabels[team.issueType])}</p>
+          <p className="text-slate-500">{t(...teamTypeLabels[team.memberRole])} · {t(...issueLabels[team.issueType])}</p>
         </div>
         <button onClick={openAdding} className="flex cursor-pointer items-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white">
           <UserPlus size={18} /> {t('Add members', 'إضافة أعضاء')}
@@ -140,15 +141,19 @@ export default function AdminTeamDetails() {
         <Modal title={t('Add members', 'إضافة أعضاء')} onClose={() => !saving && setAdding(false)}>
           {others.length === 0 ? (
             <div className="space-y-4 text-sm">
-              <p className="text-slate-500">{t('There is no other maintenance staff to add.', 'مفيش عمال صيانة تانيين تضيفهم.')}</p>
-              <Link to="/admin/maintenance" className="font-semibold text-brand">{t('Add maintenance staff first', 'ضيف عمال صيانة الأول')}</Link>
+              <p className="text-slate-500">{forWorkers
+                ? t('There are no other workers to add.', 'مفيش عمال (Worker) تانيين تضيفهم.')
+                : t('There is no other maintenance staff to add.', 'مفيش عمال صيانة تانيين تضيفهم.')}</p>
+              <Link to={forWorkers ? '/admin/workers' : '/admin/maintenance'} className="font-semibold text-brand">{forWorkers
+                ? t('Add workers first', 'ضيف عمال (Worker) الأول')
+                : t('Add maintenance staff first', 'ضيف عمال صيانة الأول')}</Link>
             </div>
           ) : (
             <form onSubmit={addChosen} className="space-y-4">
               <div className="relative">
                 <Search size={18} className="absolute start-4 top-4 text-slate-400" />
                 <input className="input input-with-leading-icon" value={search} onChange={(e) => setSearch(e.target.value)}
-                  placeholder={t('Search maintenance staff', 'ابحث عن عمال الصيانة')} />
+                  placeholder={forWorkers ? t('Search workers', 'ابحث عن الـ Worker') : t('Search maintenance staff', 'ابحث عن عمال الصيانة')} />
               </div>
               <ul className="max-h-72 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-200">
                 {matches.map((u) => (

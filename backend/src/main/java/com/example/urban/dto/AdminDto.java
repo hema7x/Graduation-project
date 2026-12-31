@@ -34,7 +34,8 @@ public final class AdminDto {
 
     public record TeamRequest(
             @NotBlank @Size(max = 150) String name,
-            @NotNull IssueType issueType
+            @NotNull IssueType issueType,
+            UserRole memberRole
     ) {
     }
 
@@ -42,6 +43,7 @@ public final class AdminDto {
             Long id,
             String name,
             IssueType issueType,
+            UserRole memberRole,
             long membersCount,
             long activeTasks,
             Double averageRating,

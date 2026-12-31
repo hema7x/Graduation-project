@@ -216,7 +216,8 @@ class _ReviewReportState extends _ReportActionState<ReviewReport> {
 
   Future<void> _loadTeams() async {
     await run(() async {
-      final List<dynamic> teams = await api('/admin/teams');
+      final List<dynamic> all = await api('/admin/teams');
+      final teams = all.where((team) => team['memberRole'] == 'MAINTENANCE').toList();
       // A team of the report's type, preferably one that has members.
       final matching = teams.where((team) => team['issueType'] == widget.report['issueType']);
       final suggested = matching.where((team) => team['membersCount'] > 0).firstOrNull ?? matching.firstOrNull;

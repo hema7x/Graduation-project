@@ -100,7 +100,7 @@ The full diagram, with every column and relationship:
 |---|---|
 | `governorates` | Governorates |
 | `users` | Citizens, admins and staff |
-| `maintenance_teams` | Maintenance teams |
+| `maintenance_teams` | Teams. Each one is for workers or for maintenance staff |
 | `reports` | Reports and their AI results |
 | `report_supports` | Citizens who supported an existing report |
 | `report_assignments` | Which team a report was assigned to |

@@ -13,6 +13,7 @@ import com.example.urban.entity.ReportAssignment;
 import com.example.urban.entity.User;
 import com.example.urban.enums.NotificationType;
 import com.example.urban.enums.ReportStatus;
+import com.example.urban.enums.UserRole;
 import com.example.urban.exception.HttpErrors;
 import com.example.urban.mapper.ReportMapper;
 import com.example.urban.repository.MaintenanceTeamRepository;
@@ -107,6 +108,9 @@ public class AdminReportService {
                 .orElseThrow(() -> HttpErrors.notFound("Maintenance team not found"));
         if (!admin.isInGovernorate(team.getGovernorate())) {
             throw HttpErrors.badRequest("The selected team must belong to the report's governorate");
+        }
+        if (team.getMemberRole() != UserRole.MAINTENANCE) {
+            throw HttpErrors.badRequest("Only a maintenance team can repair a report");
         }
 
         ReportAssignment assignment = new ReportAssignment();

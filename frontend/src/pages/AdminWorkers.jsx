@@ -35,7 +35,7 @@ export default function AdminWorkers({ maintenance = false }) {
   const { shown, pager } = usePages(visible, `${tab}|${text}`)
   const roleLabel = (u) => {
     if (u.role === 'ADMIN') return t('Admin', 'مسؤول')
-    if (u.role === 'WORKER') return t('Worker', 'عامل')
+    if (u.role === 'WORKER') return [t('Worker', 'عامل'), u.teamName].filter(Boolean).join(' · ')
     return `${t('Maintenance', 'الصيانة')} · ${u.teamName ?? t('No team', 'من غير فريق')}`
   }
   const addTitle = maintenance ? t('Add maintenance staff', 'إضافة عامل صيانة') : t('Add worker', 'إضافة عامل')
@@ -161,12 +161,12 @@ export default function AdminWorkers({ maintenance = false }) {
                 </select>
               </label>
             )}
-            {role === 'MAINTENANCE' && (
+            {role !== 'ADMIN' && (
               <label className="block text-sm">
                 {t('Team', 'الفريق')}
-                <select name="teamId" className="input">
+                <select key={role} name="teamId" className="input">
                   <option value="">{t('No team for now', 'من غير فريق دلوقتي')}</option>
-                  {teams.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+                  {teams.filter((x) => x.memberRole === role).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
                 </select>
               </label>
             )}

@@ -94,7 +94,7 @@ class _StaffPageState extends State<StaffPage> {
                   spacing: 6,
                   runSpacing: 4,
                   children: [
-                    Pill(_role == 'MAINTENANCE' ? (user['team']?['name'] ?? t('No team', 'من غير فريق')) : _roleLabel(_role), brand),
+                    Pill(_role == 'MAINTENANCE' ? (user['team']?['name'] ?? t('No team', 'من غير فريق')) : [_roleLabel(_role), ?user['team']?['name']].join(' · '), brand),
                     if (!active) Pill(t('Inactive', 'متوقف'), danger),
                   ],
                 ),
@@ -155,7 +155,7 @@ class _AddStaffState extends State<_AddStaff> with Requests {
     final done = await run(() => api('/admin/staff', method: 'POST', body: {
           for (final MapEntry(key: name, value: field) in _fields.entries) name: name == 'password' ? field.text : field.text.trim(),
           'role': _role,
-          if (_role == 'MAINTENANCE' && _teamId != null) 'teamId': _teamId,
+          if (_role != 'ADMIN' && _teamId != null) 'teamId': _teamId,
         }));
     if (!done || !mounted) return;
     widget.onAdded(_role);
@@ -174,23 +174,25 @@ class _AddStaffState extends State<_AddStaff> with Requests {
                 spacing: 14,
                 children: [
                   if (!widget.fixedRole)
-                    ChoiceTabs(options: {for (final role in _roles) role: _roleLabel(role)}, value: _role, onChanged: (role) => setState(() => _role = role)),
+                    ChoiceTabs(options: {for (final role in _roles) role: _roleLabel(role)}, value: _role, onChanged: (role) => setState(() { _role = role; _teamId = null; })),
                   LabeledField(label: t('Full name', 'الاسم بالكامل'), controller: _fields['fullName']),
                   LabeledField(label: t('Username', 'اسم المستخدم'), controller: _fields['username'], leftToRight: true, validator: validateUsername),
                   LabeledField(label: t('Email', 'البريد الإلكتروني'), controller: _fields['email'], leftToRight: true, keyboard: TextInputType.emailAddress, validator: validateEmail),
                   LabeledField(label: t('Mobile', 'الموبايل'), controller: _fields['mobile'], leftToRight: true, hint: '01XXXXXXXXX', keyboard: TextInputType.phone, validator: validateMobile),
                   LabeledField(label: t('Password', 'كلمة السر'), controller: _fields['password'], password: true, validator: validatePassword),
-                  if (_role == 'MAINTENANCE')
+                  if (_role != 'ADMIN')
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         FieldLabel(t('Team', 'الفريق')),
                         DropdownButtonFormField<int?>(
+                          key: ValueKey(_role),
                           initialValue: _teamId,
                           isExpanded: true,
                           items: [
                             DropdownMenuItem(value: null, child: Text(t('No team for now', 'من غير فريق دلوقتي'))),
-                            for (final team in _teams) DropdownMenuItem(value: team['id'] as int, child: Text(team['name'], overflow: TextOverflow.ellipsis)),
+                            for (final team in _teams)
+                              if (team['memberRole'] == _role) DropdownMenuItem(value: team['id'] as int, child: Text(team['name'], overflow: TextOverflow.ellipsis)),
                           ],
                           onChanged: (value) => _teamId = value,
                         ),

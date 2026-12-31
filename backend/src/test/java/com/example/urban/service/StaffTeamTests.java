@@ -33,12 +33,15 @@ class StaffTeamTests {
     private final User admin = user(1L, UserRole.ADMIN, 12);
     private final MaintenanceTeam road = team(10L);
     private final MaintenanceTeam water = team(20L);
+    private final MaintenanceTeam reviewers = team(30L);
 
     @BeforeEach
     void setUp() {
         when(lookup.getAdmin(1L)).thenReturn(admin);
         when(teams.findManagedTeam(admin, 10L)).thenReturn(road);
         when(teams.findManagedTeam(admin, 20L)).thenReturn(water);
+        reviewers.setMemberRole(UserRole.WORKER);
+        when(teams.findManagedTeam(admin, 30L)).thenReturn(reviewers);
     }
 
     @Test
@@ -59,6 +62,19 @@ class StaffTeamTests {
         saved(user(4L, UserRole.MAINTENANCE, 1));
         assertThatThrownBy(() -> service.addToTeam(1L, 10L, 3L)).hasMessageContaining("400");
         assertThatThrownBy(() -> service.addToTeam(1L, 10L, 4L)).hasMessageContaining("403");
+    }
+
+    @Test
+    void workerTeamTakesOnlyWorkers() {
+        User worker = saved(user(5L, UserRole.WORKER, 12));
+        saved(user(6L, UserRole.MAINTENANCE, 12));
+        saved(user(7L, UserRole.ADMIN, 12));
+        service.addToTeam(1L, 30L, 5L);
+        assertThat(worker.getTeam()).isSameAs(reviewers);
+        assertThatThrownBy(() -> service.addToTeam(1L, 30L, 6L)).hasMessageContaining("400");
+        assertThatThrownBy(() -> service.addToTeam(1L, 30L, 7L)).hasMessageContaining("400");
+        assertThatThrownBy(() -> service.createStaff(1L, new CreateStaffRequest("Name", "name", "name@example.com",
+                "01012345678", "password", UserRole.MAINTENANCE, 30L, null))).hasMessageContaining("400");
     }
 
     @Test

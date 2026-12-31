@@ -257,7 +257,7 @@ The new password must be 8–100 characters, match its confirmation, differ from
 }
 ```
 
-`nationalIdMasked` and `team` may be `null`; citizens have no team. Maintenance users receive a team summary when assigned to a team.
+`nationalIdMasked` and `team` may be `null`; citizens have no team. Workers and maintenance users receive a team summary when assigned to a team.
 
 ### Citizen reports and confirmation
 
@@ -367,7 +367,7 @@ Example: `/api/admin/reports?status=UNDER_REVIEW&priority=HIGH&issueType=ROAD_DA
 { "valid": true, "priority": "HIGH", "teamId": 1, "note": "Assigned for repair" }
 ```
 
-`valid` is required. For `valid=true`, both `priority` and `teamId` are required; the team must belong to the report's governorate. For `valid=false`, the report is rejected and `priority`/`teamId` are not required. Review is accepted only while the report is `UNDER_REVIEW` or `RETURNED_TO_ADMIN`. `note` is optional and up to 255 characters.
+`valid` is required. For `valid=true`, both `priority` and `teamId` are required; the team must belong to the report's governorate and be a `MAINTENANCE` team. For `valid=false`, the report is rejected and `priority`/`teamId` are not required. Review is accepted only while the report is `UNDER_REVIEW` or `RETURNED_TO_ADMIN`. `note` is optional and up to 255 characters.
 
 #### Verify a repair
 
@@ -391,7 +391,7 @@ Example: `/api/admin/reports?status=UNDER_REVIEW&priority=HIGH&issueType=ROAD_DA
 | `GET /api/admin/citizens` | `ADMIN`, own governorate | `200 PageResponse<AdminCitizenResponse>`: user fields plus `joinedAt` (nullable), `totalReports` |
 | `GET /api/admin/citizens/{username}` | `ADMIN`, own governorate | `200 AdminCitizenDetailsResponse`: the citizen, `joinedAt`, `totalReports`, `resolved`, `rejected`, and `reports` (array of summaries) |
 | `GET /api/admin/teams/{teamId}/members` | `ADMIN`, own governorate | `200 PageResponse<UserResponse>` |
-| `PUT /api/admin/teams/{teamId}/members/{staffId}` | `ADMIN`, own governorate | `200 UserResponse`; also moves the worker out of their old team |
+| `PUT /api/admin/teams/{teamId}/members/{staffId}` | `ADMIN`, own governorate | `200 UserResponse`; also moves the person out of their old team. `400` if their role is not the team's `memberRole` |
 | `DELETE /api/admin/teams/{teamId}/members/{staffId}` | `ADMIN`, own governorate | `204`; the account stays without a team. `409` if the worker is not in this team |
 | `PATCH /api/admin/staff/{staffId}/deactivate` | `ADMIN`, own governorate | `204` |
 | `PATCH /api/admin/staff/{staffId}/activate` | `ADMIN`, own governorate | `204` |
@@ -401,10 +401,12 @@ Example: `/api/admin/reports?status=UNDER_REVIEW&priority=HIGH&issueType=ROAD_DA
 Team create/update body:
 
 ```json
-{ "name": "Road Maintenance Team", "issueType": "ROAD_DAMAGE" }
+{ "name": "Road Maintenance Team", "memberRole": "MAINTENANCE", "issueType": "ROAD_DAMAGE" }
 ```
 
-`TeamResponse` fields: `id`, `name`, `issueType`, `membersCount`, `activeTasks`, `averageRating` (nullable), `ratingsCount`. Team names must be unique within a governorate (case-insensitive). `activeTasks` counts current assignments in `ASSIGNED`, `IN_PROGRESS`, or `PENDING_VERIFICATION`.
+`memberRole` is `WORKER` or `MAINTENANCE`, and only accounts with that role can join the team. When it is left out, a new team is `MAINTENANCE` and an existing one keeps its role. Changing it returns `409` once the team has members or report history. Only a `MAINTENANCE` team can be assigned a report.
+
+`TeamResponse` fields: `id`, `name`, `issueType`, `memberRole`, `membersCount`, `activeTasks`, `averageRating` (nullable), `ratingsCount`. Team names must be unique within a governorate (case-insensitive). `activeTasks` counts current assignments in `ASSIGNED`, `IN_PROGRESS`, or `PENDING_VERIFICATION`.
 
 #### Staff filters
 
@@ -431,7 +433,7 @@ An admin sees citizens who live in their governorate, and any citizen who report
 }
 ```
 
-`role` must be `ADMIN`, `WORKER` or `MAINTENANCE`. `MAINTENANCE` may have a `teamId`, or join a team later; the other roles must not have one. A maintenance worker without a team sees no tasks, and their dashboard returns `409`. A username or email already in use returns `409`. `governorateId` is optional but, when supplied, must match the logged-in admin's governorate. A maintenance team's governorate must also match. Public registration does not create staff; an initial admin must be provisioned outside the public registration flow.
+`role` must be `ADMIN`, `WORKER` or `MAINTENANCE`. `WORKER` and `MAINTENANCE` may have the `teamId` of a team with the same `memberRole`, or join a team later; `ADMIN` must not have one. A maintenance worker without a team sees no tasks, and their dashboard returns `409`. A username or email already in use returns `409`. `governorateId` is optional but, when supplied, must match the logged-in admin's governorate. The team's governorate must also match. Public registration does not create staff; an initial admin must be provisioned outside the public registration flow.
 
 ### Maintenance tasks
 

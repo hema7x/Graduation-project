@@ -5,6 +5,7 @@ import com.example.urban.dto.AdminDto.TeamResponse;
 import com.example.urban.entity.MaintenanceTeam;
 import com.example.urban.entity.User;
 import com.example.urban.enums.ReportStatus;
+import com.example.urban.enums.UserRole;
 import com.example.urban.exception.HttpErrors;
 import com.example.urban.mapper.TeamMapper;
 import com.example.urban.repository.CitizenConfirmationRepository;
@@ -54,6 +55,7 @@ public class TeamService {
         }
         MaintenanceTeam team = new MaintenanceTeam();
         team.setGovernorate(admin.getGovernorate());
+        changeMemberRole(team, request.memberRole());
         teamMapper.applyRequest(team, request);
         return toResponse(teamRepository.save(team));
     }
@@ -66,6 +68,7 @@ public class TeamService {
                 admin.getGovernorate().getId(), request.name().trim(), teamId)) {
             throw nameAlreadyUsed();
         }
+        changeMemberRole(team, request.memberRole());
         teamMapper.applyRequest(team, request);
         return toResponse(team);
     }
@@ -73,7 +76,7 @@ public class TeamService {
     @Transactional
     public void deleteTeam(Long adminId, Long teamId) {
         MaintenanceTeam team = findManagedTeam(userLookupService.getAdmin(adminId), teamId);
-        if (userRepository.existsByTeam_Id(teamId) || assignmentRepository.existsByTeam_Id(teamId)) {
+        if (isUsed(team)) {
             throw HttpErrors.conflict("A team with workers or report assignment history cannot be deleted");
         }
         teamRepository.delete(team);
@@ -87,6 +90,24 @@ public class TeamService {
             throw HttpErrors.forbidden("Admin can only manage teams in their governorate");
         }
         return team;
+    }
+
+    /** Without a role, a new team is for maintenance and an old one keeps its role. */
+    private void changeMemberRole(MaintenanceTeam team, UserRole role) {
+        if (role == null || role == team.getMemberRole()) {
+            return;
+        }
+        if (role != UserRole.WORKER && role != UserRole.MAINTENANCE) {
+            throw HttpErrors.badRequest("A team is for WORKER or MAINTENANCE accounts");
+        }
+        if (team.getId() != null && isUsed(team)) {
+            throw HttpErrors.conflict("The type of a team with members or report history cannot be changed");
+        }
+        team.setMemberRole(role);
+    }
+
+    private boolean isUsed(MaintenanceTeam team) {
+        return userRepository.existsByTeam_Id(team.getId()) || assignmentRepository.existsByTeam_Id(team.getId());
     }
 
     private RuntimeException nameAlreadyUsed() {

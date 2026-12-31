@@ -6,7 +6,7 @@ import { Input } from '../components/Fields'
 import Modal from '../components/Modal'
 import Pagination from '../components/Pagination'
 import { useLanguage } from '../context/Language'
-import { issueLabels } from '../labels'
+import { issueLabels, teamTypeLabels } from '../labels'
 import { usePages } from '../usePages'
 
 const icons = { ROAD_DAMAGE: '🚧', GARBAGE_ACCUMULATION: '🗑️', WATER_LEAKAGE: '💧' }
@@ -24,12 +24,12 @@ export default function AdminTeams() {
 
   async function add(e) {
     e.preventDefault()
-    const { name, issueType } = Object.fromEntries(new FormData(e.target))
+    const { name, memberRole, issueType } = Object.fromEntries(new FormData(e.target))
     if (teams.some((x) => x.name.toLowerCase() === name.trim().toLowerCase())) {
       return setError(t('A team with this name already exists', 'فريق بنفس الاسم موجود'))
     }
     try {
-      await api('/admin/teams', { method: 'POST', body: { name: name.trim(), issueType } })
+      await api('/admin/teams', { method: 'POST', body: { name: name.trim(), memberRole, issueType } })
       setAdding(false)
       setError('')
       load()
@@ -54,6 +54,7 @@ export default function AdminTeams() {
               <span className="flex size-12 items-center justify-center rounded-xl bg-teal-50 text-xl">{icons[team.issueType]}</span>
               <div>
                 <h3 className="font-bold">{team.name}</h3>
+                <p className="text-xs font-semibold text-brand">{t(...teamTypeLabels[team.memberRole])}</p>
                 <p className="text-xs text-slate-500">{t(...issueLabels[team.issueType])}</p>
               </div>
             </div>
@@ -79,7 +80,13 @@ export default function AdminTeams() {
           <form onSubmit={add} className="space-y-4">
             <Input label={t('Team name', 'اسم الفريق')} name="name" required />
             <label className="block text-sm">
-              {t('Category', 'النوع')}
+              {t('Team type', 'نوع الفريق')}
+              <select name="memberRole" className="input">
+                {Object.entries(teamTypeLabels).map(([value, label]) => <option key={value} value={value}>{t(...label)}</option>)}
+              </select>
+            </label>
+            <label className="block text-sm">
+              {t('Category', 'نوع المشكلة')}
               <select name="issueType" className="input">
                 {Object.entries(issueLabels).map(([value, label]) => <option key={value} value={value}>{t(...label)}</option>)}
               </select>

@@ -43,7 +43,8 @@ export default function ReportDetails() {
   )
   useEffect(() => { load() }, [load])
   useEffect(() => {
-    if (role === 'ADMIN' || role === 'WORKER') api('/admin/teams').then(setTeams).catch(() => {})
+    if (role === 'ADMIN' || role === 'WORKER') api('/admin/teams')
+      .then((all) => setTeams(all.filter((x) => x.memberRole === 'MAINTENANCE'))).catch(() => {})
   }, [role])
 
   const reportId = report?.id

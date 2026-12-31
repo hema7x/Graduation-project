@@ -8,7 +8,10 @@ import '../widgets/common.dart';
 import '../widgets/search_page.dart';
 import 'admin_dashboard.dart';
 
-/// The maintenance teams of the governorate.
+/// Whether a team is for workers or for maintenance staff.
+String _teamType(String role) => role == 'WORKER' ? t('Worker team', 'فريق عمال (Worker)') : t('Maintenance team', 'فريق صيانة');
+
+/// The teams of the governorate.
 class TeamsPage extends StatelessWidget {
   const TeamsPage({super.key});
 
@@ -44,6 +47,7 @@ class TeamsPage extends StatelessWidget {
                         spacing: 2,
                         children: [
                           Text(team['name'], style: appText(fontWeight: FontWeight.w700)),
+                          Text(_teamType(team['memberRole']), style: appText(color: Palette.of(context).link, fontSize: 12, fontWeight: FontWeight.w600)),
                           Text(issueLabel(team['issueType']), style: TextStyle(color: Palette.of(context).muted, fontSize: 12)),
                           Text(
                             '${t('Members', 'الأعضاء')}: ${team['membersCount']} · ${t('Active tasks', 'مهام نشطة')}: ${team['activeTasks']}',
@@ -72,6 +76,7 @@ class _AddTeam extends StatefulWidget {
 class _AddTeamState extends State<_AddTeam> with Requests {
   final _form = GlobalKey<FormState>();
   final _name = TextEditingController();
+  String _memberRole = 'MAINTENANCE';
   String _type = issueTypes.first;
 
   @override
@@ -82,9 +87,22 @@ class _AddTeamState extends State<_AddTeam> with Requests {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
-    final done = await run(() => api('/admin/teams', method: 'POST', body: {'name': _name.text.trim(), 'issueType': _type}));
+    final done = await run(() => api('/admin/teams', method: 'POST', body: {'name': _name.text.trim(), 'memberRole': _memberRole, 'issueType': _type}));
     if (done && mounted) Navigator.pop(context, true);
   }
+
+  Widget _choice(String label, String value, List<String> values, String Function(String) textOf, ValueChanged<String> onChanged) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FieldLabel(label),
+          DropdownButtonFormField<String>(
+            initialValue: value,
+            isExpanded: true,
+            items: [for (final item in values) DropdownMenuItem(value: item, child: Text(textOf(item), overflow: TextOverflow.ellipsis))],
+            onChanged: (value) => onChanged(value!),
+          ),
+        ],
+      );
 
   @override
   Widget build(BuildContext context) => AlertDialog(
@@ -97,12 +115,8 @@ class _AddTeamState extends State<_AddTeam> with Requests {
             spacing: 14,
             children: [
               LabeledField(label: t('Team name', 'اسم الفريق'), controller: _name, maxLength: 150),
-              DropdownButtonFormField<String>(
-                initialValue: _type,
-                isExpanded: true,
-                items: [for (final type in issueTypes) DropdownMenuItem(value: type, child: Text(issueLabel(type), overflow: TextOverflow.ellipsis))],
-                onChanged: (value) => _type = value!,
-              ),
+              _choice(t('Team type', 'نوع الفريق'), _memberRole, const ['MAINTENANCE', 'WORKER'], _teamType, (value) => _memberRole = value),
+              _choice(t('Category', 'نوع المشكلة'), _type, issueTypes.toList(), issueLabel, (value) => _type = value),
               Text('${t('Governorate', 'المحافظة')}: ${governorateName(app.user['governorate'])}'),
               if (error != null) Notice(error!),
             ],
@@ -115,7 +129,7 @@ class _AddTeamState extends State<_AddTeam> with Requests {
       );
 }
 
-/// The members of a team. The admin can add maintenance staff to it and take them out.
+/// The members of a team. The admin can add people of the team's role to it and take them out.
 class _TeamDetails extends StatelessWidget {
   const _TeamDetails(this.id);
 
@@ -126,7 +140,7 @@ class _TeamDetails extends StatelessWidget {
         load: () async {
           final Map<String, dynamic> team = await api('/admin/teams/$id');
           final staff = await apiAll('/admin/staff');
-          return (team, staff.where((user) => user['role'] == 'MAINTENANCE').toList());
+          return (team, staff.where((user) => user['role'] == team['memberRole']).toList());
         },
         builder: (context, page, reload) {
           final (team, staff) = page;
@@ -136,10 +150,10 @@ class _TeamDetails extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 12,
             children: [
-              Text(issueLabel(team['issueType']), style: TextStyle(color: Palette.of(context).muted)),
+              Text('${_teamType(team['memberRole'])} · ${issueLabel(team['issueType'])}', style: TextStyle(color: Palette.of(context).muted)),
               FilledButton.icon(
                 onPressed: () async {
-                  await showDialog<void>(context: context, builder: (_) => _AddMembers(id, others));
+                  await showDialog<void>(context: context, builder: (_) => _AddMembers(id, others, forWorkers: team['memberRole'] == 'WORKER'));
                   await reload();
                 },
                 icon: const Icon(Icons.person_add_outlined),
@@ -193,10 +207,11 @@ class _TeamDetails extends StatelessWidget {
 }
 
 class _AddMembers extends StatefulWidget {
-  const _AddMembers(this.teamId, this.people);
+  const _AddMembers(this.teamId, this.people, {required this.forWorkers});
 
   final int teamId;
   final List<dynamic> people;
+  final bool forWorkers;
 
   @override
   State<_AddMembers> createState() => _AddMembersState();
@@ -233,11 +248,16 @@ class _AddMembersState extends State<_AddMembers> with Requests {
         spacing: 10,
         children: [
           if (widget.people.isEmpty)
-            Text(t('There is no other maintenance staff to add. Add them first from the Maintenance page.', 'مفيش عمال صيانة تانيين تضيفهم. ضيفهم الأول من صفحة الصيانة.'))
+            Text(widget.forWorkers
+                ? t('There are no other workers to add. Add them first from the Workers page.', 'مفيش عمال (Worker) تانيين تضيفهم. ضيفهم الأول من صفحة العمال.')
+                : t('There is no other maintenance staff to add. Add them first from the Maintenance page.', 'مفيش عمال صيانة تانيين تضيفهم. ضيفهم الأول من صفحة الصيانة.'))
           else
             TextField(
               onChanged: (value) => setState(() => _search = value),
-              decoration: InputDecoration(hintText: t('Search maintenance staff', 'ابحث عن عمال الصيانة'), prefixIcon: const Icon(Icons.search)),
+              decoration: InputDecoration(
+                hintText: widget.forWorkers ? t('Search workers', 'ابحث عن العمال') : t('Search maintenance staff', 'ابحث عن عمال الصيانة'),
+                prefixIcon: const Icon(Icons.search),
+              ),
             ),
           if (widget.people.isNotEmpty && matches.isEmpty) Text(t('No results', 'مفيش نتايج')),
           for (final user in matches)

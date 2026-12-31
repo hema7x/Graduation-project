@@ -54,7 +54,7 @@ export async function mock(fullPath, { method = 'GET', body } = {}) {
 
   const staffStates = read('staffStates')
   const staffTeams = read('staffTeams')
-  const teams = [...defaultTeams, ...read('teams')]
+  const teams = [...defaultTeams, ...read('teams')].map((team) => ({ memberRole: 'MAINTENANCE', ...team }))
   const allStaff = [...staff, admin, worker, ...read('workers')]
     .map((u, index) => ({ id: u.id ?? index + 1, active: u.active ?? true, ...u,
       ...(staffStates.find((state) => state.username === u.username) ?? {}),
@@ -167,7 +167,7 @@ export async function mock(fullPath, { method = 'GET', body } = {}) {
     return reports.filter((r) => r.status === 'RESOLVED').map((r) => ({ ...r, stars: r.confirmation?.stars ?? null }))
 
   if (path === '/admin/teams' && method === 'POST') {
-    save('teams', [...read('teams'), { id: 100 + read('teams').length, name: body.name, issueType: body.issueType }])
+    save('teams', [...read('teams'), { id: 100 + read('teams').length, name: body.name, memberRole: body.memberRole, issueType: body.issueType }])
     return null
   }
   if (path === '/admin/teams') return teams.map(teamStats)
@@ -191,7 +191,7 @@ export async function mock(fullPath, { method = 'GET', body } = {}) {
   if (path === '/admin/staff' && method === 'POST') {
     if ([...allStaff, ...citizens].some((u) => u.username === body.username))
       throw new Error('Username is already taken')
-    const team = body.role === 'MAINTENANCE' ? teams.find((x) => x.id === body.teamId) : null
+    const team = teams.find((x) => x.id === body.teamId && x.memberRole === body.role)
     const worker = {
       ...body, governorate: admin.governorate,
       ...(team && { teamId: team.id, teamName: team.name, issueType: team.issueType }),
