@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
@@ -18,9 +19,12 @@ class Place {
 
 String describePoint(LatLng point) => '${point.latitude.toStringAsFixed(5)}, ${point.longitude.toStringAsFixed(5)}';
 
+// The place service refuses apps that do not say their name. A browser says its own.
+const _appName = kIsWeb ? <String, String>{} : {'User-Agent': 'UrbanAI/1.0 (com.urbanai.urban_ai)'};
+
 Future<dynamic> _nominatim(String path, Map<String, String> query) async {
   final response = await http
-      .get(Uri.https('nominatim.openstreetmap.org', path, {'format': 'json', ...query}))
+      .get(Uri.https('nominatim.openstreetmap.org', path, {'format': 'json', ...query}), headers: _appName)
       .timeout(const Duration(seconds: 15));
   if (response.statusCode != 200) throw Exception('The place service is not available');
   return jsonDecode(utf8.decode(response.bodyBytes));
