@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../core/app_state.dart';
@@ -21,25 +20,21 @@ class LocationPicker extends StatefulWidget {
 }
 
 class _LocationPickerState extends State<LocationPicker> {
-  final _map = MapController();
+  final _map = EgyptMapController();
   final _query = TextEditingController();
   List<dynamic> _results = [];
   String? _message;
-  bool _ready = false;
 
   @override
   void didUpdateWidget(LocationPicker old) {
     super.didUpdateWidget(old);
     final position = widget.position;
-    if (_ready && position != null && position != old.position) {
-      final zoom = _map.camera.zoom;
-      _map.move(position, zoom < placeZoom ? placeZoom : zoom);
-    }
+    // Shows the chosen place up close, and keeps the zoom if the user is already closer.
+    if (position != null && position != old.position) _map.move(position, placeZoom, keepCloser: true);
   }
 
   @override
   void dispose() {
-    _map.dispose();
     _query.dispose();
     super.dispose();
   }
@@ -59,7 +54,7 @@ class _LocationPickerState extends State<LocationPicker> {
 
   Future<void> _goToGovernorate(String name) async {
     setState(() => _message = null);
-    await _find('$name Governorate', (places) => _map.move(_pointOf(places.first), 10));
+    await _find('$name Governorate', (places) => _map.move(_pointOf(places.first), 9));
   }
 
   Future<void> _find(String text, void Function(List<dynamic> places) onFound) async {
@@ -119,11 +114,8 @@ class _LocationPickerState extends State<LocationPicker> {
         EgyptMap(
           controller: _map,
           center: widget.position,
-          onReady: () => _ready = true,
           onTap: widget.onPick,
-          children: [
-            if (widget.position != null) MarkerLayer(markers: [mapPin(widget.position!, danger)]),
-          ],
+          pins: [if (widget.position != null) MapPin(widget.position!, danger)],
         ),
       ],
     );

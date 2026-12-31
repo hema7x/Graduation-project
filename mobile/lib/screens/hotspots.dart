@@ -1,4 +1,3 @@
-import 'package:flutter_map/flutter_map.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/api.dart';
@@ -30,8 +29,7 @@ class _Hotspots extends StatefulWidget {
 }
 
 class _HotspotsState extends State<_Hotspots> {
-  final _map = MapController();
-  bool _ready = false;
+  final _map = EgyptMapController();
   String _type = '';
   bool _showIsolated = true;
   List<dynamic> _selected = [];
@@ -55,12 +53,6 @@ class _HotspotsState extends State<_Hotspots> {
     if (_places() != before) _showAll();
   }
 
-  @override
-  void dispose() {
-    _map.dispose();
-    super.dispose();
-  }
-
   String _places() => _reports.map((r) => '${r['id']}:${pointOf(r)}').join('|');
 
   void _group() {
@@ -73,13 +65,7 @@ class _HotspotsState extends State<_Hotspots> {
   }
 
   void _showAll() {
-    if (!_ready || _reports.isEmpty) return;
-    final points = _reports.map(pointOf).toList();
-    if (points.toSet().length == 1) {
-      _map.move(points.first, 15);
-    } else {
-      _map.fitCamera(CameraFit.coordinates(coordinates: points, padding: const EdgeInsets.fromLTRB(36, 60, 56, 36), maxZoom: 15));
-    }
+    _map.showAll(_reports.map(pointOf).toList());
   }
 
   void _select(List<dynamic> reports) => setState(() => _selected = reports);
@@ -102,26 +88,9 @@ class _HotspotsState extends State<_Hotspots> {
         ),
         EgyptMap(
           controller: _map,
-          onReady: () {
-            _ready = true;
-            WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) _showAll(); });
-          },
-          children: [
-            CircleLayer(circles: [
-              for (final group in _hotspots)
-                CircleMarker(
-                  point: centerOf(group),
-                  radius: radiusOf(group),
-                  useRadiusInMeter: true,
-                  color: danger.withValues(alpha: 0.18),
-                  borderColor: danger,
-                  borderStrokeWidth: 2,
-                ),
-            ]),
-            MarkerLayer(markers: [
-              for (final r in shown) mapPin(pointOf(r), issueColor(r['issueType']), label: r['code'], onTap: () => _select([r])),
-            ]),
-          ],
+          onReady: _showAll,
+          circles: [for (final group in _hotspots) MapCircle(centerOf(group), radiusOf(group), danger)],
+          pins: [for (final r in shown) MapPin(pointOf(r), issueColor(r['issueType']), onTap: () => _select([r]))],
         ),
         SwitchListTile(
           value: _showIsolated,
@@ -157,7 +126,7 @@ class _HotspotsState extends State<_Hotspots> {
                   ),
                 ),
                 OutlinedButton(
-                  onPressed: () { _map.move(centerOf(group), 17); _select(group); },
+                  onPressed: () { _map.move(centerOf(group), 16); _select(group); },
                   child: Text(t('Zoom to', 'تكبير')),
                 ),
               ],

@@ -406,5 +406,6 @@ The app also calls these directly, without the backend:
 
 | Service | Use |
 |---|---|
-| `https://tile.openstreetmap.org` | The map pictures |
+| `https://tiles.openfreemap.org` | The map, the same one the website uses |
+| `https://tile.openstreetmap.org` | Plain map pictures, only when the first one cannot be downloaded |
 | `https://nominatim.openstreetmap.org` | Searching for a place in Egypt, and the address and governorate of a chosen point |
